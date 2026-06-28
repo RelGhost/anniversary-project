@@ -1,0 +1,125 @@
+/* --- WebGL 3D Canvas --- */
+#webgl-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1; 
+    overflow: hidden;
+}
+
+#webgl-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+    cursor: grab;
+}
+
+#webgl-container canvas:active {
+    cursor: grabbing;
+}
+
+/* --- The Restored Beautiful Core --- */
+.html-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(var(--primary-glow), 0.8), rgba(0,0,0,0.4));
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-family: 'Courier New', Courier, monospace;
+    box-shadow: 0 0 30px var(--primary-glow), inset 0 0 20px rgba(255,255,255,0.5);
+    border: 2px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(5px);
+    z-index: 10; /* Above the 3D canvas */
+    transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.html-core:hover {
+    background: radial-gradient(circle, #fff, var(--primary-glow));
+    box-shadow: 0 0 50px #fff, 0 0 80px var(--primary-glow);
+    color: var(--primary-glow);
+}
+
+/* --- Floating UI Overlays --- */
+.galaxy-instructions {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.6);
+    color: rgba(255, 255, 255, 0.8);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    pointer-events: none;
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(5px);
+}
+
+/* --- Phase 3: Magic Space Styling --- */
+#scene-magic {
+    background: radial-gradient(circle at center, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.95) 100%);
+    cursor: pointer;
+}
+
+#back-to-galaxy-btn {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    padding: 12px 20px;
+    background: rgba(0, 0, 0, 0.5);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    font-weight: bold;
+    backdrop-filter: blur(10px);
+}
+
+.magic-name {
+    position: absolute;
+    color: #fff;
+    font-size: 2.5rem;
+    font-weight: bold;
+    font-family: var(--font-main);
+    text-shadow: 0 0 15px var(--primary-glow), 0 0 30px var(--primary-glow);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: floatUpName 2s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+    z-index: 50;
+    white-space: nowrap;
+}
+
+.magic-emoji {
+    position: absolute;
+    font-size: 2rem;
+    pointer-events: none;
+    animation: driftUpEmoji 6s linear forwards;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+    z-index: 40;
+}
+
+@keyframes floatUpName {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+    20% { opacity: 1; transform: translate(-50%, -100%) scale(1.1); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -200%) scale(1); }
+}
+
+@keyframes driftUpEmoji {
+    0% { opacity: 0; transform: translateY(0) rotate(0deg) scale(0.5); }
+    10% { opacity: 1; scale: 1; }
+    90% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-100vh) rotate(360deg) scale(1); }
+}

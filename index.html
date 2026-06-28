@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MY WORLD MAAJITA</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/games.css">
+    <link rel="stylesheet" href="css/canvas.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body data-theme="default">
+
+    <div id="theme-drawer">
+        <div class="drawer-handle">
+            <span>🌺️</span>
+        </div>
+        <div class="drawer-content">
+            <h3>Colour</h3>
+            <button id="random-theme-btn" class="theme-btn pulse-hover">CHANGE 🔄️</button>
+        </div>
+    </div>
+
+    <section id="scene-login" class="scene active">
+        <div class="login-card">
+            <h2>Identify Yourself</h2>
+            <div id="login-form">
+                <input type="text" id="username" placeholder="Who are you?" autocomplete="on">
+                <input type="password" id="password" placeholder="you know the password...">
+                <button id="login-btn" class="pulse-hover">Enter</button>
+            </div>
+            <div id="intruder-alert" class="hidden">
+                <img src="assets/meme.jpg" alt="Get out!">
+                <p>NIGGA. Get out of here!</p>
+                <button id="retry-btn" class="pulse-hover">Try Again</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="scene-galaxy" class="scene hidden">
+        <div id="webgl-container"></div>
+        
+        <div id="html-core" class="html-core pulse-hover">
+            <span>MAJITA</span>
+        </div>
+
+        <div class="ui-overlay galaxy-instructions">
+            Try Some Thing
+        </div>
+    </section>
+
+    <section id="scene-magic" class="scene hidden">
+        <canvas id="magic-canvas"></canvas>
+        <div class="ui-overlay magic-instructions">Tap anywhere for a surprise...</div>
+        <button id="back-to-galaxy-btn" class="ui-overlay pulse-hover">← Return</button>
+    </section>
+
+<section id="scene-games" class="scene hidden">
+        <button id="games-return-btn" class="ui-overlay pulse-hover hidden">← Return to My World</button>
+        
+        <div id="game-letter" class="minigame-container hidden">
+            <div class="envelope-wrapper" id="envelope-wrapper">
+                <div class="envelope">
+                    <div class="envelope-back"></div>
+                    <div class="letter">
+                        <div class="letter-content">
+                            <h3>Majita, My World </h3>
+                            <p>Every time I look at you, my world stops. You are the magic in my universe.</p>
+                            <p>I love you.</p>
+                            <p>infinity and beyond</p>
+                            <p class="signature">- Rel</p>
+                        </div>
+                    </div>
+                    <div class="envelope-front"></div>
+                    <div class="envelope-flap" id="envelope-flap"></div>
+                </div>
+                
+                <div class="envelope-actions">
+                    <button id="open-letter-btn" class="pulse-hover">Open</button>
+                    <button id="close-letter-btn" class="pulse-hover hidden">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-chase" class="minigame-container hidden">
+            <div class="chase-card">
+                <img id="chase-gif" src="assets/bear-ask.gif" alt="Cute Bear">
+                <h2 id="chase-text">Do you love me?</h2>
+                <div class="chase-buttons">
+                    <button id="btn-yes">Yes</button>
+                    <button id="btn-no">No</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/galaxy3d.js"></script>
+    <script src="js/magic2d.js"></script>
+    
+    <script src="js/minigames.js"></script>
+</body>
+</html>
